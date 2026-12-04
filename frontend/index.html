@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechSolutions · Plataforma de Gestión Empresarial</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Pantalla de login -->
+  <section id="pantalla-login" class="login oculto" aria-label="Inicio de sesión">
+    <div class="login-panel">
+      <div class="marca marca-grande"><span class="logo">TS</span><div><strong>TechSolutions</strong><small>Gestión empresarial para pymes</small></div></div>
+      <form id="form-login" class="formulario" autocomplete="on">
+        <label>Usuario<input name="username" required autocomplete="username" placeholder="ej. gerente"></label>
+        <label>Contraseña<input name="password" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+        <p id="login-error" class="alerta alerta-error oculto" role="alert"></p>
+        <button class="btn btn-primario btn-bloque" type="submit">Ingresar</button>
+      </form>
+      <details class="demo">
+        <summary>Usuarios de demostración</summary>
+        <table>
+          <tr><th>Usuario</th><th>Clave</th><th>Rol</th></tr>
+          <tr><td>admin</td><td>admin123</td><td>Administrador</td></tr>
+          <tr><td>gerente</td><td>gerente123</td><td>Gerente</td></tr>
+          <tr><td>contador</td><td>contador123</td><td>Contador</td></tr>
+          <tr><td>compras</td><td>compras123</td><td>Compras</td></tr>
+          <tr><td>vendedor</td><td>vendedor123</td><td>Vendedor</td></tr>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <!-- Aplicación -->
+  <div id="pantalla-app" class="app oculto">
+    <aside class="lateral">
+      <div class="marca"><span class="logo">TS</span><div><strong>TechSolutions</strong><small>Gestión empresarial</small></div></div>
+      <nav id="menu" aria-label="Menú principal"></nav>
+      <div class="usuario-box">
+        <div id="usuario-nombre"></div>
+        <span id="usuario-rol" class="chip"></span>
+        <button id="btn-salir" class="btn btn-fantasma btn-chico">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main class="contenido">
+      <header class="barra">
+        <h1 id="titulo-vista">Inicio</h1>
+        <div class="barra-acciones">
+          <a href="#/carrito" id="btn-carrito" class="btn btn-fantasma oculto">Pedido en curso <span id="carrito-cant" class="badge">0</span></a>
+          <a href="#/notificaciones" class="campana" title="Notificaciones" aria-label="Notificaciones">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z"/></svg>
+            <span id="notif-cant" class="badge badge-alerta oculto">0</span>
+          </a>
+        </div>
+      </header>
+      <section id="vista" class="vista" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-caja">
+      <header><h2 id="modal-titulo"></h2><button class="btn-cerrar" data-cerrar-modal aria-label="Cerrar">×</button></header>
+      <div id="modal-cuerpo"></div>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
