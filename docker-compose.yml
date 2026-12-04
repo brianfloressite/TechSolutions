@@ -1,0 +1,37 @@
+# TechSolutions: base de datos + backend + frontend en un solo comando
+#   docker compose up --build
+# Frontend: http://localhost:8080   ·   API: http://localhost:5000/api/salud
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: techsolutions
+      MYSQL_USER: techsolutions
+      MYSQL_PASSWORD: techsolutions123
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports: ["3307:3306"]
+    volumes: [mysql_datos:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: mysql+pymysql://techsolutions:techsolutions123@mysql:3306/techsolutions
+      SECRET_KEY: cambie-esta-clave-en-produccion
+      SEED_ON_START: "1"
+      CORS_ORIGINS: http://localhost:8080
+    ports: ["5000:5000"]
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+
+volumes:
+  mysql_datos:
