@@ -1,0 +1,32 @@
+classDiagram
+    direction LR
+    class ReporteController { +financiero(credencial, params) }
+    class ServicioReportes {
+        <<abstract>>
+        +resumen_ventas(rango) dict
+        +reporte_financiero(rango) dict
+    }
+    class ProxyReportes {
+        -credencial
+        -real: ServicioReportes = None
+        -cache: CacheReportes
+        -auditor: Auditor
+        +resumen_ventas(rango) dict
+        +reporte_financiero(rango) dict
+        -_usuario_autorizado(reporte, roles)
+        -_servicio_real() carga perezosa
+    }
+    class ServicioReportesReal {
+        +resumen_ventas(rango) dict
+        +reporte_financiero(rango) dict
+    }
+    class CacheReportes { +obtener(clave) +guardar(clave, valor) +invalidar() }
+    class AuthService { +autenticar(token) Usuario }
+    class AuditorReportesBD { +registrar(usuario, reporte, permitido, motivo) }
+    ReporteController --> ServicioReportes
+    ServicioReportes <|.. ProxyReportes
+    ServicioReportes <|.. ServicioReportesReal
+    ProxyReportes o--> ServicioReportesReal : crea solo si autoriza
+    ProxyReportes --> CacheReportes
+    ProxyReportes --> AuthService : valida credencial
+    ProxyReportes --> AuditorReportesBD

@@ -1,0 +1,12 @@
+flowchart TB
+    UI["<b>Frontend</b> (proyecto frontend/ · HTML · CSS · JS)<br/>Inicio · Catálogo · Pedidos · Cola · Inventario · Notificaciones · Reportes · Configuración<br/>api.js + config.js (API_BASE)"]
+    API["<b>Capa API REST</b> (Flask Blueprint · proyecto backend/)<br/>rutas.py · seguridad.py (token firmado + roles) · /api/salud"]
+    CTRL["<b>Controladores GRASP</b><br/>PedidoController · CatalogoController · InventarioController · DashboardController<br/>ReporteController · ConfiguracionController · AuthController"]
+    PAT["<b>Patrones de diseño</b><br/>Command + Memento (pedidos) · State (estado del pedido)<br/>Adapter (pasarelas) · Strategy (precios) · Iterator (catálogo)<br/>Observer (stock bajo) · Proxy (reportes)"]
+    SRV["<b>Servicios de dominio</b><br/>PedidoService · PagoService · PrecioService · InventarioService<br/>ServicioReportesReal · AuthService · ConfigService"]
+    DB[("<b>MySQL 8</b> (base techsolutions) vía SQLAlchemy<br/>también SQLite · PostgreSQL · SQL Server con DATABASE_URL")]
+    CONT["<b>Contenedor</b><br/>ensambla dependencias"]
+    UI -->|"HTTP / JSON (CORS)"| API --> CTRL --> PAT --> SRV --> DB
+    CONT -.-> CTRL
+    CONT -.-> PAT
+    CONT -.-> SRV

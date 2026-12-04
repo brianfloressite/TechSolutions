@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> PENDIENTE : CrearPedidoComando
+    PENDIENTE --> PENDIENTE : aplicar_descuento
+    PENDIENTE --> PROCESADO : procesar (cobro vía Adapter)
+    PENDIENTE --> CANCELADO : cancelar (devuelve stock)
+    PROCESADO --> CANCELADO : cancelar (stock + reembolso)
+    CANCELADO --> [*]
+    note right of CANCELADO : Estado final; solo se sale restaurando un Memento

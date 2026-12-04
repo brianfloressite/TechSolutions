@@ -1,0 +1,42 @@
+classDiagram
+    direction LR
+    class PagoService {
+        +cobrar(codigo, monto, concepto, datos) ResultadoPago
+        +revertir_pagos(pedido)
+    }
+    class ProcesadorPago {
+        <<abstract>>
+        +codigo: str
+        +nombre: str
+        +campos: CampoPago[]
+        +cobrar(monto_soles, concepto, datos) ResultadoPago
+        +reembolsar(referencia, monto_soles) bool
+    }
+    class RegistroPasarelas {
+        +crear(codigo) ProcesadorPago
+        +codigos() list
+    }
+    class PayPalAdapter { +cobrar() +reembolsar() }
+    class YapeAdapter { +cobrar() +reembolsar() }
+    class PlinAdapter { +cobrar() +reembolsar() }
+    class PayPalSDK {
+        +create_payment(total:str, currency:"USD", payer_email, description) dict
+        +refund_sale(sale_id, amount) dict
+    }
+    class YapeAPI {
+        +solicitar_cobro(celular, monto_centimos:int, codigo_aprobacion) tuple
+        +anular_cobro(id_operacion) bool
+    }
+    class PlinClient {
+        +execute_transfer(json_payload:str) str
+        +reverse(json_payload:str) str
+    }
+    PagoService --> RegistroPasarelas
+    PagoService ..> ProcesadorPago : usa solo la interfaz
+    RegistroPasarelas ..> ProcesadorPago : crea
+    ProcesadorPago <|-- PayPalAdapter
+    ProcesadorPago <|-- YapeAdapter
+    ProcesadorPago <|-- PlinAdapter
+    PayPalAdapter --> PayPalSDK : adapta
+    YapeAdapter --> YapeAPI : adapta
+    PlinAdapter --> PlinClient : adapta

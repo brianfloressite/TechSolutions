@@ -1,0 +1,35 @@
+classDiagram
+    direction LR
+    class SujetoStock {
+        -observadores: ObservadorStock[]
+        +suscribir(o)
+        +desuscribir(o)
+        +notificar(evento)
+    }
+    class GestorInventario {
+        +ajustar_stock(producto, delta, motivo)
+        +configurar_stock_minimo(producto, minimo)
+    }
+    class ObservadorStock {
+        <<interface>>
+        +actualizar(evento: EventoStock)
+    }
+    class NotificadorPorRol {
+        +rol: str
+        +actualizar(evento)
+    }
+    class ObservadorLog { +actualizar(evento) }
+    class EventoStock {
+        +tipo
+        +producto_id
+        +stock_actual
+        +stock_minimo
+        +mensaje
+    }
+    class Producto { +stock +stock_minimo +stock_bajo() bool }
+    SujetoStock <|-- GestorInventario
+    SujetoStock o--> "0..*" ObservadorStock
+    ObservadorStock <|.. NotificadorPorRol
+    ObservadorStock <|.. ObservadorLog
+    GestorInventario ..> EventoStock : emite
+    GestorInventario --> Producto : modifica
