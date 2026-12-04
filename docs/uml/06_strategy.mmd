@@ -1,0 +1,23 @@
+classDiagram
+    direction LR
+    class PrecioService { +estrategia_actual() +cambiar_estrategia(codigo, params) }
+    class FabricaEstrategias { +crear(codigo, config)$ EstrategiaPrecio }
+    class ContextoPrecios {
+        -estrategia: EstrategiaPrecio
+        +cambiar_estrategia(e)
+        +precio(producto) float
+        +total_linea(producto, cantidad) float
+    }
+    class EstrategiaPrecio {
+        <<abstract>>
+        +precio_unitario(producto) float
+    }
+    class PrecioEstandar
+    class PrecioDescuentoPorcentual { +porcentaje }
+    class PrecioDinamico { +factor_temporada +sensibilidad }
+    PrecioService --> FabricaEstrategias
+    PrecioService ..> ContextoPrecios
+    ContextoPrecios o--> EstrategiaPrecio
+    EstrategiaPrecio <|-- PrecioEstandar
+    EstrategiaPrecio <|-- PrecioDescuentoPorcentual
+    EstrategiaPrecio <|-- PrecioDinamico

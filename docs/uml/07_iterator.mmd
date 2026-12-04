@@ -1,0 +1,32 @@
+classDiagram
+    direction LR
+    class CatalogoController { +pagina(params) }
+    class ColeccionProductos {
+        <<abstract>>
+        +crear_iterador(filtro, lote) IteradorProductos
+        +crear_iterador_paginado(filtro, tamano) IteradorPaginado
+        #_obtener(filtro, offset, limite)
+        #_contar(filtro)
+    }
+    class CatalogoBD { -session -modelo }
+    class CatalogoMemoria { -productos }
+    class IteradorProductos {
+        +tiene_siguiente() bool
+        +__next__() Producto
+    }
+    class IteradorPaginado {
+        +primera() Pagina
+        +siguiente() Pagina
+        +anterior() Pagina
+        +ir_a(n) Pagina
+        +tiene_siguiente() bool
+    }
+    class FiltroCatalogo { +texto +categoria +precio_min +precio_max +solo_disponibles +orden }
+    class Pagina { +items +numero +total +total_paginas +tiene_siguiente +tiene_anterior }
+    CatalogoController --> ColeccionProductos
+    ColeccionProductos <|-- CatalogoBD
+    ColeccionProductos <|-- CatalogoMemoria
+    ColeccionProductos ..> IteradorProductos : crea
+    ColeccionProductos ..> IteradorPaginado : crea
+    IteradorPaginado ..> Pagina
+    ColeccionProductos ..> FiltroCatalogo

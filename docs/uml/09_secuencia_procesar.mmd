@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor V as Vendedor
+    participant UI as Frontend
+    participant API as API /pedidos/{id}/procesar
+    participant CT as PedidoController
+    participant INV as InvocadorPedidos
+    participant CK as PedidoCaretaker
+    participant CMD as ProcesarPedidoComando
+    participant SRV as PedidoService
+    participant P as Pedido (State)
+    participant PG as PagoService
+    participant AD as YapeAdapter
+    V->>UI: Procesar pago (Yape)
+    UI->>API: POST {pasarela, datos_pago}
+    API->>CT: procesar(id, datos, usuario)
+    CT->>INV: ejecutar(ProcesarPedidoComando)
+    INV->>CK: guardar(pedido, "Antes de procesar")
+    INV->>CMD: ejecutar()
+    CMD->>SRV: procesar(id, YAPE, datos)
+    SRV->>P: procesar()
+    P->>P: EstadoPendiente.procesar() → PROCESADO
+    SRV->>PG: cobrar(YAPE, total, ...)
+    PG->>AD: cobrar(monto_soles, ...)
+    AD->>AD: soles → céntimos, solicitar_cobro()
+    AD-->>PG: ResultadoPago
+    PG-->>SRV: ResultadoPago
+    SRV-->>CMD: pedido
+    INV->>INV: registrar HistorialComando + commit + invalidar caché de reportes
+    INV-->>CT: pedido
+    CT-->>UI: JSON pedido (estado PROCESADO)

@@ -1,0 +1,24 @@
+erDiagram
+    ROLES ||--o{ USUARIOS : tiene
+    USUARIOS ||--o{ PEDIDOS : registra
+    USUARIOS ||--o{ NOTIFICACIONES : recibe
+    PEDIDOS ||--|{ DETALLE_PEDIDO : contiene
+    PRODUCTOS ||--o{ DETALLE_PEDIDO : "se vende en"
+    PEDIDOS ||--o{ PAGOS : "se paga con"
+    PEDIDOS ||--o{ MEMENTOS_PEDIDO : "se respalda en"
+    PEDIDOS ||--o{ HISTORIAL_COMANDOS : registra
+    MEMENTOS_PEDIDO ||--o{ HISTORIAL_COMANDOS : "permite deshacer"
+    PRODUCTOS ||--o{ NOTIFICACIONES : origina
+    USUARIOS ||--o{ AUDITORIA_REPORTES : genera
+    PRODUCTOS { int id PK string sku string nombre string categoria float precio_base int stock int stock_minimo int demanda }
+    PEDIDOS { int id PK string cliente string estado float descuento_pct string estrategia_precio string metodo_pago datetime creado_en }
+    DETALLE_PEDIDO { int id PK int pedido_id FK int producto_id FK int cantidad float precio_unitario }
+    PAGOS { int id PK int pedido_id FK string pasarela float monto string referencia string estado }
+    MEMENTOS_PEDIDO { int id PK int pedido_id FK string etiqueta text snapshot }
+    HISTORIAL_COMANDOS { int id PK int pedido_id FK string comando int memento_id FK bool deshecho }
+    USUARIOS { int id PK string username string password_hash int rol_id FK bool activo }
+    ROLES { int id PK string nombre }
+    PASARELAS_PAGO { int id PK string codigo bool habilitada }
+    CONFIGURACION { string clave PK string valor }
+    NOTIFICACIONES { int id PK int usuario_id FK int producto_id FK string mensaje bool leida }
+    AUDITORIA_REPORTES { int id PK int usuario_id FK string reporte bool permitido bool desde_cache }

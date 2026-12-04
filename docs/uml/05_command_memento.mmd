@@ -1,0 +1,55 @@
+classDiagram
+    class PedidoController { +crear() +procesar() +encolar() +deshacer() }
+    class InvocadorPedidos {
+        -cola: deque
+        +ejecutar(cmd) Pedido
+        +encolar(cmd)
+        +ejecutar_cola() list
+        +deshacer_ultimo(pedido_id)
+        +historial(pedido_id)
+    }
+    class ComandoPedido {
+        <<abstract>>
+        +codigo
+        +requiere_respaldo
+        +ejecutar() Pedido
+        +deshacer(receptor, historial, caretaker)$
+        +descripcion() str
+    }
+    class CrearPedidoComando
+    class ProcesarPedidoComando
+    class AplicarDescuentoComando
+    class CancelarPedidoComando
+    class RestaurarMementoComando
+    class PedidoService {
+        <<Receptor>>
+        +crear() +procesar() +aplicar_descuento() +cancelar() +restaurar(memento)
+    }
+    class Pedido {
+        <<Originador>>
+        +crear_memento() PedidoMemento
+        +restaurar(m: PedidoMemento)
+    }
+    class PedidoMemento {
+        <<frozen dataclass>>
+        +estado +descuento_pct +metodo_pago +items
+    }
+    class PedidoCaretaker {
+        +guardar(pedido, etiqueta)
+        +obtener(id) PedidoMemento
+        +listar(pedido_id)
+    }
+    class HistorialComando
+    PedidoController --> InvocadorPedidos
+    InvocadorPedidos o--> ComandoPedido
+    ComandoPedido <|-- CrearPedidoComando
+    ComandoPedido <|-- ProcesarPedidoComando
+    ComandoPedido <|-- AplicarDescuentoComando
+    ComandoPedido <|-- CancelarPedidoComando
+    ComandoPedido <|-- RestaurarMementoComando
+    ComandoPedido --> PedidoService
+    InvocadorPedidos --> PedidoCaretaker : respaldo antes de ejecutar
+    InvocadorPedidos ..> HistorialComando : registra
+    PedidoService --> Pedido
+    Pedido ..> PedidoMemento : crea / restaura
+    PedidoCaretaker o--> PedidoMemento : almacena
